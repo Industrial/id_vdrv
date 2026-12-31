@@ -1,6 +1,6 @@
 [package]
 name = "id_vdrv"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 # id_effect 0.13 needs rustc >= 1.94.
 rust-version = "1.94"
@@ -35,17 +35,17 @@ id_effect = "=0.13.0"
 # The bin's run edge (`run_main`: Ctrl-C -> 130, defect -> 101).
 id_effect_cli = "=0.13.0"
 # The file/stdin source (`JsonSource`) and the program edge; `nixq::…` paths as before.
-nixq = { package = "id_vnixq", version = "=0.1.0" }
+nixq = { package = "id_vnixq", version = "=0.2.0" }
 # The ATerm parser (`drv`), SHA-256 and Nix's base32: the store primitives the Voltaic
 # store tools share, in place of this crate's own copies.
-id_vstore = "=0.2.0"
+id_vstore = "=0.3.0"
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
 thiserror = "2"
 
 [dev-dependencies]
 rstest = "0.28"
-nixq = { package = "id_vnixq", version = "=0.1.0", features = ["test-support"] }
+nixq = { package = "id_vnixq", version = "=0.2.0", features = ["test-support"] }
 
 [features]
 default = ["cli-exit"]
