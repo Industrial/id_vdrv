@@ -173,12 +173,13 @@ fn parse_aterm_outputs_with_hashes_and_inputs() {
 }
 
 #[test]
+// As Nix reads it: an unknown escape is the byte itself.
 fn parse_aterm_string_escapes_newline_tab_and_unknown() {
   let input = br#"Derive([("out","/nix/store/x","","")],[],[],"x86_64-linux","/bin/sh",[],[("name","line1\nline2\ttab\z")])"#;
   let drv = parse_drv_aterm(input).unwrap();
   assert_eq!(
     drv.env.get("name").map(String::as_str),
-    Some("line1\nline2\ttab\\z")
+    Some("line1\nline2\ttabz")
   );
 }
 

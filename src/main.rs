@@ -1,4 +1,4 @@
-//! nixdrv CLI — derivation parse/project and store-path helpers.
+//! vdrv CLI — derivation parse/project and store-path helpers.
 //!
 //! Exit codes: `0` ok; `1` typed failure (unreadable input, not a derivation, invalid store
 //! path or argument); `2` usage errors; `101` defect; `130` Ctrl-C (finalizers run).
@@ -10,17 +10,17 @@ use clap::{Parser, Subcommand};
 use id_effect::{Effect, HNil, fail};
 use id_effect_cli::{RunMainConfig, run_main};
 
-use nixdrv::caps::layer;
-use nixdrv::commands::{
+use id_vdrv::caps::layer;
+use id_vdrv::commands::{
   DerivationReport, FixedPathReport, Projection, StorePathReport, parse, project_fields,
   store_path_make_fixed, store_path_parse,
 };
-use nixdrv::error::InfraError;
-use nixstore::edge::{CliError, print_line};
+use id_vdrv::error::InfraError;
+use nixq::edge::{CliError, print_line};
 
 #[derive(Parser)]
 #[command(
-  name = "nixdrv",
+  name = "vdrv",
   about = "Derivation ATerm/JSON parse, project fields, store-path helpers"
 )]
 struct Cli {

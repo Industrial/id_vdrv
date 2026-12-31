@@ -1,8 +1,8 @@
-//! Pins the `nixdrv` binary's exit codes and stdout across the id_effect 0.13 port.
+//! Pins the `vdrv` binary's exit codes and stdout (nixdrv's, before the move).
 
-use bin_contract_support::bin_case;
+mod support;
 
-const BIN: &str = env!("CARGO_BIN_EXE_nixdrv");
+const BIN: &str = env!("CARGO_BIN_EXE_vdrv");
 const DRV: &str = include_str!("../fixtures/simple.drv");
 
 bin_case!(parse_aterm_file, ["parse", "-f", "fixtures/simple.drv"], stdin: None, exit: 0, golden: true);

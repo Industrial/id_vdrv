@@ -66,10 +66,8 @@ fn insert_field(drv: &Derivation, out: &mut Map<String, Value>, field: &str) {
         out.insert("args".into(), json!(drv.args));
       }
     }
-    "env" => {
-      if !drv.env.is_empty() {
-        out.insert("env".into(), json!(drv.env));
-      }
+    "env" if !drv.env.is_empty() => {
+      out.insert("env".into(), json!(drv.env));
     }
     _ => {}
   }

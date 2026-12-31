@@ -9,7 +9,7 @@ use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
 use id_effect::{Effect, effect, suspend};
-use nixstore::edge::from_result;
+use nixq::edge::from_result;
 use serde::Serialize;
 use serde_json::{Map, Value};
 
