@@ -42,7 +42,9 @@ pub fn parse_store_path(s: &str, store_dir: &str) -> Result<StorePath, ParseErro
     what: "store path".into(),
     message: "missing name separator".into(),
   })?;
-  if hash.len() != 32 || !hash.chars().all(is_nix_base32_char) {
+  if hash.len() != nix_store_core::storepath::HASH_LEN
+    || !hash.chars().all(nix_store_core::storepath::nix32_char)
+  {
     return Err(ParseError::Invalid {
       offset: prefix.len(),
       what: "hash".into(),
@@ -60,32 +62,6 @@ pub fn parse_store_path(s: &str, store_dir: &str) -> Result<StorePath, ParseErro
     hash: hash.to_string(),
     name: name.to_string(),
   })
-}
-
-fn is_nix_base32_char(c: char) -> bool {
-  matches!(
-      c,
-      '0'..='9'
-          | 'a'..='d'
-          | 'f'
-          | 'g'
-          | 'h'
-          | 'i'
-          | 'j'
-          | 'k'
-          | 'l'
-          | 'm'
-          | 'n'
-          | 'p'
-          | 'q'
-          | 'r'
-          | 's'
-          | 'v'
-          | 'w'
-          | 'x'
-          | 'y'
-          | 'z'
-  )
 }
 
 #[cfg(test)]
