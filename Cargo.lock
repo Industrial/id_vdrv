@@ -745,9 +745,9 @@ dependencies = [
 
 [[package]]
 name = "id_vnixq"
-version = "0.2.0"
+version = "0.2.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a7a238ca50ee4ae2aaf319492caee3d21e91e0dd2df520cb3739d93ca198867c"
+checksum = "b824b33cfe91132baa5834e7da7210693bb3abe46c078f5549ba343661502725"
 dependencies = [
  "clap",
  "id_effect",
